@@ -80,3 +80,4 @@ cask "postman"          # API client
 cask "obsidian"         # Note-taking
 cask "rectangle"        # Window management (free)
 cask "karabiner-elements" # Key remapping (Cmd+←/→ word jumps)
+cask "jordanbaird-ice"  # Menu bar manager (hide/show menu bar icons)
