@@ -7,30 +7,34 @@ This repository manages personal development environment configuration across **
 ```
 dotfiles/
 ├── shell/
+│   ├── .zshenv             ← Minimal env for every zsh (non-interactive too)
 │   ├── .zshrc              ← Sources all modules below
 │   ├── exports.zsh         ← PATH, env vars, tool exports
-│   ├── aliases.zsh         ← Aliases (cross-platform guarded)
 │   ├── plugins.zsh         ← OMZ plugin list + theme (ZSH_THEME="gruvbox")
-│   ├── gruvbox.zsh-theme   ← Custom Gruvbox Dark OMZ prompt
+│   ├── aliases.zsh         ← Aliases (cross-platform guarded)
+│   ├── functions.zsh       ← Shell functions (mkcd, extract, fcd, ...)
 │   ├── keybindings.zsh     ← bindkey + ZLE widgets
-│   └── .tmux.conf          ← Tmux (Gruvbox Dark theme, TPM)
+│   ├── gruvbox.zsh-theme   ← Custom Gruvbox Dark OMZ prompt
+│   ├── .tmux.conf          ← Tmux (Gruvbox Dark theme, TPM)
+│   ├── tmux-stats.sh       ← CPU/RAM/disk/Claude state for the tmux status bar
+│   └── claude-tmux-hook.sh ← Claude Code hook: busy/free state per tmux pane
 ├── config/
-│   ├── starship.toml       ← Starship prompt config (unused — zsh prompt is the OMZ gruvbox theme)
-│   ├── karabiner/
-│   │   └── karabiner.json  ← Cmd+←/→ → word jumps system-wide (dir symlinked)
+│   ├── git/                ← .gitconfig, .gitconfig-work, .gitignore_global, gh credential helper
 │   ├── iterm2/
-│   │   └── DynamicProfiles/gruvbox.json  ← iTerm2 Gruvbox Dark profile (auto-loaded)
-│   ├── git/
-│   │   ├── .gitconfig
-│   │   └── .gitignore_global
-│   ├── vscode/
-│   │   ├── settings.json
-│   │   └── keybindings.json
-│   └── windows-terminal/
-│       └── settings.json
+│   │   ├── DynamicProfiles/gruvbox.json            ← Gruvbox Dark profile (auto-loaded)
+│   │   └── preferences/com.googlecode.iterm2.plist ← Full iTerm2 settings
+│   ├── karabiner/karabiner.json ← Cmd+←/→ → word jumps system-wide (dir symlinked)
+│   ├── lazygit/config.yml  ← Gruvbox Dark theme
+│   ├── nvim/               ← Neovim (lazy.nvim, one file per plugin in lua/plugins/)
+│   └── vscode/             ← settings.json, keybindings.json, install-extensions.sh
 ├── scripts/
 │   ├── setup.sh            ← Full installer (macOS + Linux)
-│   └── link.sh             ← Symlinks only
+│   ├── link.sh             ← Symlinks only
+│   ├── update.sh           ← Update all tools
+│   ├── macos.sh            ← macOS system defaults
+│   └── wsl-port-forward.ps1 ← Windows: forward ports to WSL2
+├── .github/workflows/check.yml ← CI: syntax + config validation
+├── Brewfile                ← Full macOS app manifest (make brew-bundle)
 ├── Makefile                ← Entry point
 ├── Dockerfile              ← Ubuntu 22.04 test container
 └── README.md
@@ -44,6 +48,8 @@ make link         # Create symlinks only
 make link-force   # Overwrite existing symlinks
 make update       # git pull + re-link
 make check        # Validate all shell scripts + JSON
+make macos        # Apply macOS system defaults
+make brew-bundle  # Install everything in the Brewfile
 make clean        # Remove all symlinks
 ```
 
@@ -102,7 +108,7 @@ fi
 ## Editor Setup
 
 - **Font**: Cascadia Code NF (Nerd Font), 16px, ligatures on
-- **Theme**: Catppuccin Mocha
+- **Theme**: Visual Studio Dark (VS Code); Gruvbox Dark everywhere else (terminal, tmux, nvim, lazygit)
 - **Icons**: Catppuccin Mocha icon theme
 - **Format on save**: enabled
 
@@ -110,7 +116,6 @@ fi
 
 | Tool | Note |
 |------|------|
-| `starship` | `config/starship.toml` still exists but is no longer sourced in `.zshrc` — the zsh prompt is the OMZ `gruvbox` theme instead |
 | `zoxide` | Replaces `cd` — init'd with `--cmd cd` in `.zshrc` |
 | `eza` | Replaces `ls` — only aliased if binary exists (safe) |
 | `bat` | Replaces `cat` — only aliased if binary exists |
