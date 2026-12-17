@@ -24,7 +24,11 @@ jobs:
           bash -n scripts/setup.sh  && echo "  ✓ setup.sh"
           bash -n scripts/link.sh   && echo "  ✓ link.sh"
           bash -n scripts/macos.sh  && echo "  ✓ macos.sh"
+          bash -n scripts/update.sh  && echo "  ✓ update.sh"
           bash -n config/vscode/install-extensions.sh && echo "  ✓ install-extensions.sh"
+          bash -n config/git/gh-credential-account.sh && echo "  ✓ gh-credential-account.sh"
+          bash -n shell/tmux-stats.sh && echo "  ✓ tmux-stats.sh"
+          bash -n shell/claude-tmux-hook.sh && echo "  ✓ claude-tmux-hook.sh"
 
       - name: Validate zsh scripts
         run: |
@@ -45,25 +49,16 @@ jobs:
             | python3 -m json.tool > /dev/null \
             && echo "  ✓ vscode/keybindings.json"
 
-      - name: Validate TOML configs
+      - name: Validate JSON / YAML configs
         run: |
-          echo "Checking TOML configs..."
-          python3 -c "
-          import sys
-          try:
-            import tomllib
-          except ImportError:
-            import tomli as tomllib
-          with open('config/starship.toml', 'rb') as f:
-            tomllib.load(f)
-          print('  ✓ config/starship.toml')
-          " || python3 -c "
-          # Fallback: just check it's not empty
-          import os
-          size = os.path.getsize('config/starship.toml')
-          assert size > 0, 'starship.toml is empty'
-          print('  ✓ config/starship.toml (size check)')
-          "
+          echo "Checking strict JSON / YAML configs..."
+          for f in config/karabiner/karabiner.json config/iterm2/DynamicProfiles/gruvbox.json config/nvim/lazy-lock.json; do
+            python3 -m json.tool "$f" > /dev/null && echo "  ✓ $f"
+          done
+          python3 -c "import yaml; yaml.safe_load(open('config/lazygit/config.yml'))" \
+            && echo "  ✓ config/lazygit/config.yml"
+          plutil_ok=$(python3 -c "import plistlib; plistlib.load(open('config/iterm2/preferences/com.googlecode.iterm2.plist','rb')); print('ok')")
+          [[ "$plutil_ok" == ok ]] && echo "  ✓ iterm2 preferences plist"
 
       - name: Check Shellcheck (optional but nice)
         run: |
@@ -86,7 +81,7 @@ jobs:
             "shell/keybindings.zsh"
             "shell/functions.zsh"
             "shell/.tmux.conf"
-            "config/starship.toml"
+            "Brewfile"
             "config/git/.gitconfig"
             "config/git/.gitignore_global"
             "config/vscode/settings.json"
