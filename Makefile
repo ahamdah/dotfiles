@@ -23,7 +23,7 @@ macos: ## Apply macOS system defaults (macOS only)
 	@bash $(SCRIPTS_DIR)/macos.sh
 
 brew-bundle: ## Install all apps from Brewfile (macOS only)
-	@brew bundle --file=$(DOTFILES_DIR)/scripts/brew-bundle/Brewfile
+	@brew bundle --file=$(DOTFILES_DIR)/Brewfile
 
 link: ## Create symlinks only (no installs)
 	@bash $(SCRIPTS_DIR)/link.sh
@@ -53,7 +53,6 @@ check: ## Validate shell scripts and JSON configs
 clean: ## Remove all symlinks created by link.sh
 	@echo "Removing symlinks..."
 	@rm -f ~/.zshenv ~/.zshrc ~/.tmux.conf ~/.gitconfig ~/.gitignore_global ~/.gitconfig-work
-	@rm -f ~/.config/starship.toml
 	@[ -L ~/.config/nvim ] && rm -f ~/.config/nvim || true
 	@rm -f ~/.config/zsh/*.zsh   # legacy module links from older link.sh
 	@echo "Done. Your original files (if backed up) are at ~/.*.backup.*"

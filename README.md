@@ -28,7 +28,6 @@ cd ~/dotfiles && make install
 | [Zsh](https://www.zsh.org) + [Oh My Zsh](https://ohmyz.sh) | Shell |
 | [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) | Fish-like history suggestions |
 | [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) | Command syntax coloring |
-| [Starship](https://starship.rs) | Installed but unused — zsh prompt is the custom OMZ `gruvbox` theme |
 | [Neovim](https://neovim.io) + lazy.nvim | Editor with LSP, Treesitter, completion |
 | [eza](https://github.com/eza-community/eza) | Modern `ls` with icons |
 | [bat](https://github.com/sharkdp/bat) | Modern `cat` with syntax highlighting |
@@ -78,13 +77,18 @@ dotfiles/
 │   ├── gruvbox.zsh-theme   ← Custom Gruvbox Dark OMZ prompt
 │   ├── keybindings.zsh     ← bindkey & ZLE widgets
 │   ├── functions.zsh       ← mkcd, extract, fcd, serve, fs, fo…
-│   └── .tmux.conf          ← Tmux config (Gruvbox Dark theme)
+│   ├── .tmux.conf          ← Tmux config (Gruvbox Dark theme)
+│   ├── tmux-stats.sh       ← CPU / RAM / disk / Claude state for the tmux status bar
+│   └── claude-tmux-hook.sh ← Claude Code hook: busy/free state per tmux pane
 │
 ├── config/
-│   ├── starship.toml       ← Starship prompt config (unused, kept for reference)
 │   ├── iterm2/
 │   │   ├── DynamicProfiles/gruvbox.json ← iTerm2 Gruvbox Dark profile
 │   │   └── preferences/com.googlecode.iterm2.plist ← Full iTerm2 settings (General, Key Mappings, …)
+│   ├── karabiner/
+│   │   └── karabiner.json  ← Cmd+←/→ word jumps system-wide
+│   ├── lazygit/
+│   │   └── config.yml      ← Gruvbox Dark theme
 │   ├── nvim/               ← Neovim (lazy.nvim + LSP + Gruvbox)
 │   │   ├── init.lua        ← options, keymaps, autocmds + lazy.nvim bootstrap
 │   │   ├── lazy-lock.json  ← pinned plugin revisions (commit this)
@@ -104,12 +108,12 @@ dotfiles/
 │   ├── link.sh             ← Symlinks + zsh plugin auto-install
 │   ├── update.sh           ← Update all tools in one command
 │   ├── macos.sh            ← macOS system defaults
-│   └── brew-bundle/
-│       └── Brewfile        ← Full macOS app manifest
+│   └── wsl-port-forward.ps1 ← Windows: forward ports to WSL2 (run as admin)
 │
 ├── .github/
 │   └── workflows/
 │       └── check.yml       ← CI: validates scripts on every push
+├── Brewfile                ← Full macOS app manifest (`make brew-bundle`)
 ├── Makefile                ← Entry point
 ├── Dockerfile              ← Ubuntu container for testing
 └── README.md
@@ -124,7 +128,6 @@ dotfiles/
 | `~/.zshenv` | `shell/.zshenv` |
 | `~/.zshrc` | `shell/.zshrc` |
 | `~/.tmux.conf` | `shell/.tmux.conf` |
-| `~/.config/starship.toml` | `config/starship.toml` |
 | `$ZSH_CUSTOM/themes/gruvbox.zsh-theme` | `shell/gruvbox.zsh-theme` |
 | `~/Library/Application Support/iTerm2/DynamicProfiles/gruvbox.json` | `config/iterm2/DynamicProfiles/gruvbox.json` (macOS only) |
 | `~/.config/nvim` | `config/nvim/` |

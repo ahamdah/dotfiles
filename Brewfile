@@ -1,6 +1,6 @@
 # =============================================================================
 # Brewfile — Homebrew bundle for macOS
-# Usage: brew bundle --file=scripts/brew-bundle/Brewfile
+# Usage: brew bundle --file=Brewfile  (or `make brew-bundle`)
 # =============================================================================
 
 # ── Taps ─────────────────────────────────────────────────────────────────────
@@ -41,7 +41,6 @@ brew "procs"        # ps alternative
 # ── Developer Tools ───────────────────────────────────────────────────────────
 brew "gh"           # GitHub CLI
 brew "lazygit"      # Git TUI
-brew "starship"     # Prompt
 brew "direnv"       # Per-directory .env files
 brew "act"          # Run GitHub Actions locally
 brew "httpie"       # HTTP client (http/https commands)
