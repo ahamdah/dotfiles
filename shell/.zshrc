@@ -45,20 +45,29 @@ fi
 # lg: fuzzy-pick a git repo under the current dir (or $1) and open it in lazygit
 unalias lg 2>/dev/null
 function lg {
-  local root="${1:-$PWD}" repo top list idx=1
+  local root="${1:-$PWD}" repo top list p b idx=1
+  local -a repos
   # inside a repo? search its parent so sibling repos show up
   if [[ -z "$1" ]] && top=$(git rev-parse --show-toplevel 2>/dev/null); then
     root="${top:h}"
   fi
-  list=$(find "$root" -maxdepth 3 -name .git -type d -prune 2>/dev/null | sed 's|/.git$||' | sort)
+  repos=(${(f)"$(find "$root" -maxdepth 3 -name .git -type d -prune 2>/dev/null | sed 's|/.git$||' | sort)"})
   # start with the cursor on the current repo
-  [[ -n "$top" ]] && idx=${${(f)list}[(ie)$top]}
-  while repo=$(print -r -- "$list" \
+  [[ -n "$top" ]] && idx=${repos[(ie)$top]}
+  while true; do
+    # rebuilt each round so branch switches made in lazygit show up
+    list=$(for p in "${repos[@]}"; do
+      b=$(git -C "$p" branch --show-current 2>/dev/null)
+      [[ -z "$b" ]] && b=$(git -C "$p" rev-parse --short HEAD 2>/dev/null)
+      printf '%s\t\e[33m %s\e[0m\n' "$p" "$b"
+    done)
+    repo=$(print -r -- "$list" \
       | FZF_DEFAULT_OPTS="--layout=reverse --border=rounded --pointer=▶" \
-        fzf --color=16 --prompt="repo> " --bind "start:pos($idx)" \
-            --preview 'git -C {} -c color.status=always status -sb; echo; git -C {} log --oneline -5 --color=always'); do
+        fzf --ansi --color=16 --delimiter='\t' --prompt="repo> " --bind "start:pos($idx)" \
+            --preview 'git -C {1} -c color.status=always status -sb; echo; git -C {1} log --oneline -5 --color=always') || break
+    repo="${repo%%$'\t'*}"
     lazygit -p "$repo"
     # back from lazygit: keep the cursor on the repo we just left
-    idx=${${(f)list}[(ie)$repo]}
+    idx=${repos[(ie)$repo]}
   done
 }
