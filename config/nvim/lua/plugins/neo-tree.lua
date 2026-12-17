@@ -16,7 +16,8 @@ return {
   -- first time you press <Space>e. Faster startup for free.
   keys = {
     { "<leader>e", "<cmd>Neotree toggle<cr>", desc = "File explorer" },
-    -- Cmd+` (forwarded by iTerm2 as Alt+`, i.e. <M-`>) toggles the tree from
+    -- Cmd+` or Cmd+§ (the key left of 1 on ISO keyboards; iTerm2 forwards
+    -- both as Alt+`, i.e. <M-`>) toggles the tree from
     -- ANY mode. Opening focuses the tree so you can navigate right away;
     -- pressing it again closes it. `<cmd>…<cr>` runs without leaving your mode,
     -- so it works even mid-typing in insert mode.
