@@ -144,9 +144,6 @@ link "$DOTFILES_DIR/shell/.tmux.conf" "$HOME/.tmux.conf"
 link "$DOTFILES_DIR/shell/tmux-stats.sh" "$HOME/.tmux-stats.sh"
 link "$DOTFILES_DIR/shell/claude-tmux-hook.sh" "$HOME/.claude-tmux-hook.sh"
 
-# Starship
-link "$DOTFILES_DIR/config/starship.toml" "$HOME/.config/starship.toml"
-
 # iTerm2 — Gruvbox Dark dynamic profile (macOS only)
 if [[ "$(uname)" == "Darwin" && -d "/Applications/iTerm.app" ]]; then
   link "$DOTFILES_DIR/config/iterm2/DynamicProfiles/gruvbox.json" \

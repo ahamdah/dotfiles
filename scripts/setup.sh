@@ -101,7 +101,7 @@ setup_macos() {
   done
 
   # Modern CLI tools
-  for pkg in eza bat ripgrep fd fzf zoxide starship lazygit gh delta; do
+  for pkg in eza bat ripgrep fd fzf zoxide lazygit gh delta; do
     brew_install "$pkg"
   done
 
@@ -159,15 +159,6 @@ setup_linux() {
   for pkg in git curl wget zsh tmux vim neovim jq rsync unzip build-essential fonts-powerline fuse libfuse2; do
     apt_install "$pkg"
   done
-
-  # Starship
-  if ! command -v starship &>/dev/null; then
-    log_info "Installing Starship prompt..."
-    curl -sS https://starship.rs/install.sh | sh -s -- -y
-    log_success "Starship installed"
-  else
-    log_warn "Starship already installed"
-  fi
 
   # Rust (needed for eza, bat, ripgrep, delta)
   if ! command -v cargo &>/dev/null; then
