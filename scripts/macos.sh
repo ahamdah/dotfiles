@@ -17,8 +17,8 @@ log_ok()   { echo -e "  ${GREEN}✓${RESET} $1"; }
 
 # ── Keyboard & Input ──────────────────────────────────────────────────────────
 log_step "Keyboard"
-# Fast key repeat (lower = faster; default 6)
-defaults write NSGlobalDomain KeyRepeat -int 6
+# Fast key repeat, like Windows (lower = faster; 2 = 30ms, the fastest System Settings allows)
+defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 12
 log_ok "Key repeat: fast"
 
@@ -29,6 +29,16 @@ log_ok "Press-and-hold disabled (key repeat works in all apps)"
 # Enable full keyboard access for all controls (tab in dialogs)
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3
 log_ok "Full keyboard access enabled"
+
+# Free Ctrl+Space (tmux prefix) — disable the input-source switching hotkeys.
+# 60 = Select previous input source (⌃Space), 61 = Select next (⌃⌥Space).
+# The 🌐/Fn key still switches languages.
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
+  "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>262144</integer></array><key>type</key><string>standard</string></dict></dict>"
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 61 \
+  "<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>786432</integer></array><key>type</key><string>standard</string></dict></dict>"
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
+log_ok "Ctrl+Space no longer switches input source"
 
 # ── Trackpad & Mouse ─────────────────────────────────────────────────────────
 log_step "Trackpad"
