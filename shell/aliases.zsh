@@ -95,7 +95,7 @@ alias mv="mv -iv"
 alias rm="rm -iv"
 
 # ── Claude Code ───────────────────────────────────────────────────────────────
-alias cc="claude --dangerously-skip-permissions"
+# cc is a function in functions.zsh (cc, or cc <session-id> to resume)
 
 # ── Tmux ─────────────────────────────────────────────────────────────────────
 # -CC: iTerm2 native integration — panes render as real iTerm2 splits so
