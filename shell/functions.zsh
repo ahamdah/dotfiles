@@ -137,3 +137,34 @@ fs() {
     | awk -F: '{print $1 " +" $2}' \
     | xargs -r "${EDITOR:-nvim}"
 }
+
+# ── Claude Code ───────────────────────────────────────────────────────────────
+
+# Start Claude, or resume a session by ID from any directory.
+# Usage: cc [claude args]  |  cc <session-id> [claude args]
+unalias cc 2>/dev/null   # drop the old alias when reloading an open shell
+function cc {
+  local id="${1:-}"
+  if [[ ! "$id" =~ '^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$' ]]; then
+    claude --dangerously-skip-permissions "$@"
+    return
+  fi
+  shift
+
+  # Claude only finds a session from the directory it was started in
+  local -a files
+  files=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/projects/*/"$id".jsonl(N))
+  if (( ! $#files )); then
+    echo "cc: no session found with ID $id" >&2
+    return 1
+  fi
+  local dir
+  dir="$(command grep -m1 -o '"cwd":"[^"]*"' "${files[1]}" | head -1)"
+  dir="${${dir#\"cwd\":\"}%\"}"
+  if [[ ! -d "$dir" ]]; then
+    echo "cc: session directory no longer exists: ${dir:-unknown}" >&2
+    return 1
+  fi
+  # Subshell: your own shell stays in its current directory
+  ( builtin cd -- "$dir" && claude --dangerously-skip-permissions --resume "$id" "$@" )
+}
